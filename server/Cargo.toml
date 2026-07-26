@@ -1,0 +1,26 @@
+[package]
+name = "server"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+engine = { path = "../engine" }
+
+# Ergonomic error handling for application code (anyhow::Result + ?)
+anyhow = "1"
+# Web framework for HTTP routes, handlers, and middleware (incl. websockets)
+axum = { version = "0.8", features = ["ws"] }
+# Serialization/deserialization framework; "derive" enables #[derive(Serialize, Deserialize)]
+serde = { version = "1", features = ["derive"] }
+# JSON support for serde
+serde_json = "1"
+# Macro for defining custom structured error types (#[derive(Error)])
+thiserror = "2"
+# Async runtime powering axum; "full" enables all tokio components
+tokio = { version = "1", features = ["full"] }
+# HTTP middleware for tower/axum; "trace" adds request/response logging
+tower-http = { version = "0.6", features = ["trace"] }
+# Structured, async-aware logging/instrumentation (spans and events)
+tracing = "0.1"
+# Collects/formats tracing output; "env-filter" enables RUST_LOG-based verbosity control
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }

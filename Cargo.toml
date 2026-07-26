@@ -1,0 +1,9 @@
+[workspace]
+resolver = "3"
+members = ["engine", "server", "pyengine"]
+# pyengine builds a Python extension module (pyo3's "extension-module"
+# feature) that only links correctly through `maturin` — plain `cargo
+# build`/`cargo run` at the workspace root would fail to link it. Keeping
+# it out of the default set means `cargo build`/`cargo run` here just
+# target engine+server; build pyengine via `cd pyengine && maturin develop`.
+default-members = ["engine", "server"]

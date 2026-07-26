@@ -1,0 +1,16 @@
+[package]
+name = "pyengine"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "pyengine"
+# cdylib: compiles to a native shared library (.so/.dylib/.pyd) that Python
+# can `import` directly, instead of a normal Rust rlib.
+crate-type = ["cdylib"]
+
+[dependencies]
+engine = { path = "../engine" }
+# Rust <-> Python bindings: generates the CPython extension-module glue
+# (module/class/function registration) from #[pyclass]/#[pyfunction] macros.
+pyo3 = { version = "0.23", features = ["extension-module"] }

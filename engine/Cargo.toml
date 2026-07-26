@@ -1,0 +1,9 @@
+[package]
+name = "engine"
+version = "0.1.0"
+edition = "2024"
+
+# Intentionally no [dependencies]: the engine is pure game logic, consumed
+# by both `server` (over websockets) and `pyengine` (over a Python binding).
+# Nothing in it should ever need to know how a caller reaches it.
+[dependencies]
